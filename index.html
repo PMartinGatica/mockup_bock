@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary Meta Tags -->
+  <title>CerroView - Tu refugio en Bariloche | Alojamiento en la Patagonia</title>
+  <meta name="title" content="CerroView - Tu refugio en Bariloche | Alojamiento en la Patagonia">
+  <meta name="description" content="Alojamiento acogedor en Bariloche, Río Negro. Ubicación estratégica a 8 minutos del centro. WiFi, calefacción, guía turística incluida.">
+  <meta name="keywords" content="alojamiento bariloche, hospedaje bariloche, cabaña bariloche, airbnb bariloche, patagonia, rio negro">
+  <meta name="author" content="CerroView">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CerroView - Tu refugio en Bariloche">
+  <meta property="og:description" content="Alojamiento acogedor en la Patagonia. WiFi, calefacción, guía turística incluida.">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="CerroView - Tu refugio en Bariloche">
+  <meta property="twitter:description" content="Alojamiento acogedor en la Patagonia.">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1B4332',
+            secondary: '#D4A574',
+            accent: '#8B4513',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/header.css">
+</head>
+<body class="font-['Inter',sans-serif]">
+
+  <!-- HEADER STICKY MOBILE-FIRST -->
+  <header class="site-header">
+    <div class="container mx-auto px-4 flex justify-between items-center h-full">
+      <!-- Logo -->
+      <a href="#" class="flex items-center group">
+          <div class="w-10 h-10 rounded-full mr-2 bg-primary flex items-center justify-center transition-transform group-hover:scale-110">
+            <i class="fas fa-mountain text-white text-lg"></i>
+          </div>
+          <span class="font-bold text-lg text-primary">CerroView</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center space-x-6">
+         <a href="#ubicacion" class="font-medium text-gray-700 hover:text-primary transition-colors">Ubicaci&oacute;n</a>
+         <a href="#info-estadia" class="font-medium text-gray-700 hover:text-primary transition-colors">La Casa</a>
+         <a href="#que-hacer" class="font-medium text-gray-700 hover:text-primary transition-colors">Qu&eacute; Hacer</a>
+         <a href="#tips" class="font-medium text-gray-700 hover:text-primary transition-colors">Contacto</a>
+
+         <!-- Language Selector Desktop -->
+         <div class="flex items-center ml-4 border-l pl-4 border-gray-300 space-x-2">
+           <button onclick="setLanguage('es')" class="lang-btn opacity-60 hover:opacity-100 transition-opacity" data-lang="es" title="Espa&ntilde;ol">
+             <img src="https://flagcdn.com/w40/ar.png" alt="Argentina" class="w-6 h-auto rounded-sm shadow-sm">
+           </button>
+           <button onclick="setLanguage('en')" class="lang-btn opacity-60 hover:opacity-100 transition-opacity" data-lang="en" title="English">
+             <img src="https://flagcdn.com/w40/us.png" alt="USA" class="w-6 h-auto rounded-sm shadow-sm">
+           </button>
+           <button onclick="setLanguage('pt')" class="lang-btn opacity-60 hover:opacity-100 transition-opacity" data-lang="pt" title="Portugu&ecirc;s">
+             <img src="https://flagcdn.com/w40/br.png" alt="Brasil" class="w-6 h-auto rounded-sm shadow-sm">
+           </button>
+         </div>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-2xl text-primary hamburger focus:outline-none" onclick="toggleMobileMenu()">
+         <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Dropdown -->
+    <div id="mobile-menu" class="mobile-menu md:hidden flex flex-col p-4 space-y-4 border-t border-gray-100">
+         <a href="#ubicacion" class="block font-medium text-gray-700 hover:text-primary py-2 px-4 rounded hover:bg-gray-50" onclick="toggleMobileMenu()">Ubicaci&oacute;n</a>
+         <a href="#info-estadia" class="block font-medium text-gray-700 hover:text-primary py-2 px-4 rounded hover:bg-gray-50" onclick="toggleMobileMenu()">La Casa</a>
+         <a href="#que-hacer" class="block font-medium text-gray-700 hover:text-primary py-2 px-4 rounded hover:bg-gray-50" onclick="toggleMobileMenu()">Qu&eacute; Hacer</a>
+         <a href="#tips" class="block font-medium text-gray-700 hover:text-primary py-2 px-4 rounded hover:bg-gray-50" onclick="toggleMobileMenu()">Contacto</a>
+
+         <!-- Language Selector Mobile -->
+         <div class="flex items-center justify-center space-x-6 pt-4 border-t border-gray-100">
+           <button onclick="setLanguage('es')" class="lang-btn transform hover:scale-110 transition-transform" data-lang="es">
+             <img src="https://flagcdn.com/w40/ar.png" alt="Argentina" class="w-8 h-auto rounded-sm shadow-sm">
+           </button>
+           <button onclick="setLanguage('en')" class="lang-btn transform hover:scale-110 transition-transform" data-lang="en">
+             <img src="https://flagcdn.com/w40/us.png" alt="USA" class="w-8 h-auto rounded-sm shadow-sm">
+           </button>
+           <button onclick="setLanguage('pt')" class="lang-btn transform hover:scale-110 transition-transform" data-lang="pt">
+             <img src="https://flagcdn.com/w40/br.png" alt="Brasil" class="w-8 h-auto rounded-sm shadow-sm">
+           </button>
+         </div>
+    </div>
+  </header>
+  <div class="header-spacer"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- SECCI&Oacute;N 1: HERO -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background con overlay -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/50 to-black/50 z-0"></div>
+    <div class="absolute inset-0 bg-cover bg-center z-[-1]"
+         style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1920&q=80'); background-attachment: fixed;">
+    </div>
+
+    <!-- Contenido -->
+    <div class="relative z-10 text-center px-4 animate-fade-in">
+      <div class="mb-6 animate-bounce-slow">
+        <div class="w-32 h-32 md:w-40 md:h-40 mx-auto rounded-full shadow-2xl border-4 border-white bg-white flex items-center justify-center">
+          <i class="fas fa-mountain text-primary text-5xl md:text-6xl"></i>
+        </div>
+      </div>
+      <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 animate-slide-up">
+        Bienvenido a CerroView
+      </h1>
+      <p class="text-xl md:text-3xl text-white/80 font-light mb-8 animate-slide-up-delay">
+        Tu refugio en la Patagonia
+      </p>
+      <a href="#ubicacion" class="inline-block bg-primary hover:bg-primary/90 text-white font-semibold px-8 py-4 rounded-lg transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-xl animate-pulse-slow">
+        <i class="fas fa-map-marker-alt mr-2"></i>Ver ubicaci&oacute;n
+      </a>
+
+      <!-- Scroll indicator -->
+      <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <i class="fas fa-chevron-down text-white text-2xl opacity-70"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- SECCI&Oacute;N 2: UBICACI&Oacute;N -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section id="ubicacion" class="py-16 md:py-20 bg-white">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <!-- Header -->
+      <div class="text-center mb-12 animate-on-scroll">
+        <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">
+          <i class="fas fa-map-marker-alt mr-2"></i>&iquest;D&oacute;nde estamos?
+        </h2>
+        <p class="text-lg md:text-xl text-gray-600">
+          Av. de los Pioneros 2100<br>
+          San Carlos de Bariloche, R&iacute;o Negro
+        </p>
+      </div>
+
+      <!-- Mapa principal -->
+      <div class="mb-12 animate-on-scroll">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d23456.789!2d-71.3!3d-41.133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x961a7b1520c860e5%3A0x8210ae0cacb1e22c!2sSan%20Carlos%20de%20Bariloche%2C%20R%C3%ADo%20Negro!5e0!3m2!1ses-419!2sar"
+          width="100%"
+          height="450"
+          style="border:0; border-radius:16px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+      <!-- Grid de distancias -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <!-- Card 1: Centro -->
+        <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 animate-on-scroll">
+          <div class="text-4xl mb-4 text-primary">
+            <i class="fas fa-city"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Centro Bariloche</h3>
+          <div class="border-t-2 border-gray-200 my-3"></div>
+          <p class="text-3xl font-bold text-primary mb-2">8 <span class="text-xl">minutos</span></p>
+          <div class="border-t-2 border-gray-200 my-3"></div>
+          <p class="text-sm text-gray-600 mb-4">
+            <i class="fas fa-car mr-1"></i>En auto
+          </p>
+          <a href="#" class="text-primary hover:text-primary/80 font-semibold text-sm">
+            Ver ruta <i class="fas fa-arrow-right ml-1"></i>
+          </a>
+        </div>
+
+        <!-- Card 2: Aeropuerto -->
+        <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 animate-on-scroll">
+          <div class="text-4xl mb-4 text-primary">
+            <i class="fas fa-plane"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Aeropuerto</h3>
+          <div class="border-t-2 border-gray-200 my-3"></div>
+          <p class="text-3xl font-bold text-primary mb-2">20 <span class="text-xl">minutos</span></p>
+          <div class="border-t-2 border-gray-200 my-3"></div>
+          <p class="text-sm text-gray-600 mb-4">
+            <i class="fas fa-car mr-1"></i>En auto
+          </p>
+          <a href="#" class="text-primary hover:text-primary/80 font-semibold text-sm">
+            Ver ruta <i class="fas fa-arrow-right ml-1"></i>
+          </a>
+        </div>
+
+        <!-- Card 3: Lago -->
+        <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 animate-on-scroll">
+          <div class="text-4xl mb-4 text-primary">
+            <i class="fas fa-water"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Lago Nahuel Huapi</h3>
+          <div class="border-t-2 border-gray-200 my-3"></div>
+          <p class="text-3xl font-bold text-primary mb-2">5 <span class="text-xl">minutos</span></p>
+          <div class="border-t-2 border-gray-200 my-3"></div>
+          <p class="text-sm text-gray-600 mb-4">
+            <i class="fas fa-walking mr-1"></i>Caminando
+          </p>
+          <a href="#" class="text-primary hover:text-primary/80 font-semibold text-sm">
+            Ver ruta <i class="fas fa-arrow-right ml-1"></i>
+          </a>
+        </div>
+
+        <!-- Card 4: Supermercado -->
+        <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 animate-on-scroll">
+          <div class="text-4xl mb-4 text-primary">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Supermercado</h3>
+          <div class="border-t-2 border-gray-200 my-3"></div>
+          <p class="text-3xl font-bold text-primary mb-2">4 <span class="text-xl">minutos</span></p>
+          <div class="border-t-2 border-gray-200 my-3"></div>
+          <p class="text-sm text-gray-600 mb-4">
+            <i class="fas fa-walking mr-1"></i>Caminando
+          </p>
+          <a href="#" class="text-primary hover:text-primary/80 font-semibold text-sm">
+            Ver ruta <i class="fas fa-arrow-right ml-1"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bot&oacute;n Google Maps -->
+      <div class="text-center animate-on-scroll">
+        <a href="#"
+           class="inline-block bg-white border-2 border-primary text-primary hover:bg-primary hover:text-white font-semibold px-8 py-3 rounded-lg transition-all duration-300 w-full md:w-auto">
+          <i class="fas fa-mobile-alt mr-2"></i>Abrir en Google Maps
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- SECCI&Oacute;N 3: INFO DE ESTAD&Iacute;A -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section id="info-estadia" class="py-16 md:py-20 bg-gray-50">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <!-- Header -->
+      <div class="text-center mb-12 animate-on-scroll">
+        <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">
+          <i class="fas fa-key mr-2"></i>Informaci&oacute;n de tu estad&iacute;a
+        </h2>
+      </div>
+
+      <!-- Grid 2x2 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card 1: Check-in/out -->
+        <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-all duration-300 animate-on-scroll">
+          <div class="text-4xl mb-4 text-primary">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <h3 class="font-bold text-lg mb-1">Check-in</h3>
+              <p class="text-2xl font-semibold text-gray-700">15:00 hs</p>
+            </div>
+            <div class="border-t-2 border-gray-200"></div>
+            <div>
+              <h3 class="font-bold text-lg mb-1">Check-out</h3>
+              <p class="text-2xl font-semibold text-gray-700">10:00 am</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: WiFi -->
+        <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-all duration-300 animate-on-scroll">
+          <div class="text-4xl mb-4 text-primary">
+            <i class="fas fa-wifi"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-4">WiFi</h3>
+          <div class="space-y-3">
+            <div>
+              <p class="text-sm text-gray-600">Red:</p>
+              <p class="font-semibold text-gray-800">CerroView-Guest</p>
+            </div>
+            <div>
+              <p class="text-sm text-gray-600">Contrase&ntilde;a:</p>
+              <p class="font-semibold text-gray-800" id="wifi-password">patagonia2024</p>
+            </div>
+            <button onclick="copyWifiPassword()"
+                    class="bg-secondary hover:bg-secondary/90 text-white font-semibold px-6 py-2 rounded-lg transition-all duration-300 w-full">
+              <i class="fas fa-copy mr-2"></i>Copiar contrase&ntilde;a
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3: Contacto -->
+        <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-all duration-300 animate-on-scroll">
+          <div class="text-4xl mb-4 text-primary">
+            <i class="fas fa-phone"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-4">Contacto</h3>
+          <p class="text-gray-700 mb-6">Mar&iacute;a (Anfitriona)</p>
+          <div class="space-y-3">
+            <a href="#"
+               class="block bg-[#25D366] hover:bg-[#25D366]/90 text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 text-center">
+              <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+            </a>
+            <a href="#"
+               class="block bg-primary hover:bg-primary/90 text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 text-center">
+              <i class="fas fa-phone mr-2"></i>Llamar
+            </a>
+          </div>
+        </div>
+
+        <!-- Card 4: Servicios -->
+        <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-all duration-300 animate-on-scroll">
+          <div class="text-4xl mb-4 text-primary">
+            <i class="fas fa-home"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-4">Servicios</h3>
+          <ul class="space-y-3">
+            <li class="flex items-center text-gray-700">
+              <i class="fas fa-check-circle text-secondary mr-3"></i>
+              <span>Calefacci&oacute;n a le&ntilde;a + el&eacute;ctrica</span>
+            </li>
+            <li class="flex items-center text-gray-700">
+              <i class="fas fa-check-circle text-secondary mr-3"></i>
+              <span>Cocina equipada</span>
+            </li>
+            <li class="flex items-center text-gray-700">
+              <i class="fas fa-check-circle text-secondary mr-3"></i>
+              <span>Ropa de cama y toallas</span>
+            </li>
+            <li class="flex items-center text-gray-700">
+              <i class="fas fa-check-circle text-secondary mr-3"></i>
+              <span>WiFi alta velocidad</span>
+            </li>
+            <li class="flex items-center text-gray-700">
+              <i class="fas fa-check-circle text-secondary mr-3"></i>
+              <span>Estacionamiento privado</span>
+            </li>
+            <li class="flex items-center text-gray-700">
+              <i class="fas fa-check-circle text-secondary mr-3"></i>
+              <span>Parrilla y quincho</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- SECCI&Oacute;N 4: QU&Eacute; HACER EN BARILOCHE -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section id="que-hacer" class="py-16 md:py-20 bg-white">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <!-- Header -->
+      <div class="text-center mb-12 animate-on-scroll">
+        <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">
+          <i class="fas fa-map-marked-alt mr-2"></i>Descubr&iacute; Bariloche
+        </h2>
+        <p class="text-lg text-gray-600">Los mejores lugares a tu alcance</p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="animate-on-scroll">
+        <!-- Tab buttons -->
+        <div class="flex flex-col md:flex-row justify-center gap-2 mb-8 border-b-2 border-gray-200">
+          <button onclick="switchTab('senderos')"
+                  id="tab-senderos"
+                  class="tab-button active px-6 py-3 font-semibold transition-all duration-300">
+            <i class="fas fa-hiking mr-2"></i>Senderos
+          </button>
+          <button onclick="switchTab('gastronomia')"
+                  id="tab-gastronomia"
+                  class="tab-button px-6 py-3 font-semibold transition-all duration-300">
+            <i class="fas fa-utensils mr-2"></i>Gastronom&iacute;a
+          </button>
+          <button onclick="switchTab('cultura')"
+                  id="tab-cultura"
+                  class="tab-button px-6 py-3 font-semibold transition-all duration-300">
+            <i class="fas fa-landmark mr-2"></i>Cultura
+          </button>
+        </div>
+
+        <!-- Tab content: Senderos -->
+        <div id="content-senderos" class="tab-content">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Sendero 1: Cerro Campanario -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300">
+              <div class="h-48 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=80');"></div>
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-3 flex items-center">
+                  <i class="fas fa-hiking mr-2 text-green-600"></i>
+                  Cerro Campanario
+                </h3>
+                <div class="space-y-2 text-sm text-gray-600 mb-4">
+                  <p><i class="fas fa-ruler mr-2"></i>1.5 km (sendero)</p>
+                  <p><i class="far fa-clock mr-2"></i>1-1.5 horas</p>
+                  <p><i class="fas fa-chart-line mr-2"></i>Dificultad: Baja</p>
+                  <p><i class="fas fa-mountain mr-2"></i>Desnivel: 300m</p>
+                  <p><i class="fas fa-map-marker-alt mr-2"></i>5 km desde CerroView</p>
+                </div>
+                <p class="text-gray-700 mb-4">Mirador con la mejor vista panor&aacute;mica de los lagos y monta&ntilde;as de Bariloche.</p>
+              </div>
+            </div>
+
+            <!-- Sendero 2: Refugio Frey -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300">
+              <div class="h-48 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?w=600&q=80');"></div>
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-3 flex items-center">
+                  <i class="fas fa-hiking mr-2 text-green-600"></i>
+                  Refugio Frey
+                </h3>
+                <div class="space-y-2 text-sm text-gray-600 mb-4">
+                  <p><i class="fas fa-ruler mr-2"></i>10 km (ida y vuelta)</p>
+                  <p><i class="far fa-clock mr-2"></i>6-7 horas</p>
+                  <p><i class="fas fa-chart-line mr-2"></i>Dificultad: Media-Alta</p>
+                  <p><i class="fas fa-mountain mr-2"></i>Desnivel: 800m</p>
+                  <p><i class="fas fa-map-marker-alt mr-2"></i>20 km desde CerroView</p>
+                </div>
+                <p class="text-gray-700 mb-4">Trekking cl&aacute;sico hacia la laguna Toncek rodeada de agujas de granito.</p>
+              </div>
+            </div>
+
+            <!-- Sendero 3: Cerro L&oacute;pez -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300">
+              <div class="h-48 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=600&q=80');"></div>
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-3 flex items-center">
+                  <i class="fas fa-hiking mr-2 text-green-600"></i>
+                  Cerro L&oacute;pez
+                </h3>
+                <div class="space-y-2 text-sm text-gray-600 mb-4">
+                  <p><i class="fas fa-ruler mr-2"></i>12 km (ida y vuelta)</p>
+                  <p><i class="far fa-clock mr-2"></i>7-8 horas</p>
+                  <p><i class="fas fa-chart-line mr-2"></i>Dificultad: Alta</p>
+                  <p><i class="fas fa-mountain mr-2"></i>Desnivel: 1200m</p>
+                  <p><i class="fas fa-map-marker-alt mr-2"></i>8 km desde CerroView</p>
+                </div>
+                <p class="text-gray-700 mb-4">Refugio de monta&ntilde;a con vistas espectaculares al lago Nahuel Huapi.</p>
+              </div>
+            </div>
+
+            <!-- Sendero 4: Circuito Chico -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300">
+              <div class="h-48 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80');"></div>
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-3 flex items-center">
+                  <i class="fas fa-car mr-2 text-blue-600"></i>
+                  Circuito Chico
+                </h3>
+                <div class="space-y-2 text-sm text-gray-600 mb-4">
+                  <p><i class="fas fa-ruler mr-2"></i>65 km (circuito)</p>
+                  <p><i class="far fa-clock mr-2"></i>Medio d&iacute;a</p>
+                  <p><i class="fas fa-chart-line mr-2"></i>Dificultad: Baja</p>
+                  <p><i class="fas fa-car mr-2"></i>En auto o bici</p>
+                  <p><i class="fas fa-map-marker-alt mr-2"></i>Desde CerroView</p>
+                </div>
+                <p class="text-gray-700 mb-4">Recorrido esc&eacute;nico por los lagos M&oacute;reno, Nahuel Huapi y Llao Llao.</p>
+              </div>
+            </div>
+
+            <!-- Sendero 5: Isla Victoria -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300">
+              <div class="h-48 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=600&q=80');"></div>
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-3 flex items-center">
+                  <i class="fas fa-ship mr-2 text-blue-600"></i>
+                  Isla Victoria y Arrayanes
+                </h3>
+                <div class="space-y-2 text-sm text-gray-600 mb-4">
+                  <p><i class="fas fa-ruler mr-2"></i>Navegaci&oacute;n en barco</p>
+                  <p><i class="far fa-clock mr-2"></i>D&iacute;a completo</p>
+                  <p><i class="fas fa-chart-line mr-2"></i>Dificultad: Baja</p>
+                  <p><i class="fas fa-water mr-2"></i>Lago Nahuel Huapi</p>
+                  <p><i class="fas fa-map-marker-alt mr-2"></i>Desde Puerto Pañuelo</p>
+                </div>
+                <p class="text-gray-700 mb-4">Navegaci&oacute;n hasta el m&iacute;tico Bosque de Arrayanes y la Isla Victoria.</p>
+              </div>
+            </div>
+
+            <!-- Sendero 6: Cerro Catedral -->
+            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300">
+              <div class="h-48 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&q=80');"></div>
+              <div class="p-6">
+                <h3 class="text-xl font-bold mb-3 flex items-center">
+                  <i class="fas fa-snowflake mr-2 text-blue-400"></i>
+                  Cerro Catedral
+                </h3>
+                <div class="space-y-2 text-sm text-gray-600 mb-4">
+                  <p><i class="fas fa-ruler mr-2"></i>Centro de esqu&iacute;</p>
+                  <p><i class="far fa-clock mr-2"></i>D&iacute;a completo</p>
+                  <p><i class="fas fa-chart-line mr-2"></i>Variada</p>
+                  <p><i class="fas fa-mountain mr-2"></i>2388 msnm</p>
+                  <p><i class="fas fa-map-marker-alt mr-2"></i>18 km desde CerroView</p>
+                </div>
+                <p class="text-gray-700 mb-4">El centro de esqu&iacute; m&aacute;s grande de Sudam&eacute;rica. Trekking en verano.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab content: Gastronom&iacute;a -->
+        <div id="content-gastronomia" class="tab-content hidden">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Restaurant 1 -->
+            <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300">
+              <h3 class="text-xl font-bold mb-2">
+                <i class="fas fa-beer text-amber-600 mr-2"></i>Cerveza Patagonia
+              </h3>
+              <p class="text-gray-600 mb-2">Cervecer&iacute;a artesanal</p>
+              <p class="text-sm text-gray-500 mb-3">$$ - $$$</p>
+              <p class="text-sm text-gray-700 mb-3">
+                <i class="fas fa-map-marker-alt mr-1"></i>15 min <i class="fas fa-car ml-1"></i><br>
+                Circuito Chico km 24.7
+              </p>
+              <a href="#" class="text-primary hover:text-primary/80 font-semibold text-sm">
+                Ver ruta <i class="fas fa-arrow-right ml-1"></i>
+              </a>
+            </div>
+
+            <!-- Restaurant 2 -->
+            <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300">
+              <h3 class="text-xl font-bold mb-2">
+                <i class="fas fa-drumstick-bite text-orange-700 mr-2"></i>Alto el Fuego
+              </h3>
+              <p class="text-gray-600 mb-2">Parrilla patag&oacute;nica</p>
+              <p class="text-sm text-gray-500 mb-3">$$$ - $$$$</p>
+              <p class="text-sm text-gray-700 mb-3">
+                <i class="fas fa-map-marker-alt mr-1"></i>10 min <i class="fas fa-car ml-1"></i><br>
+                Av. Bustillo km 7
+              </p>
+              <a href="#" class="text-primary hover:text-primary/80 font-semibold text-sm">
+                Ver ruta <i class="fas fa-arrow-right ml-1"></i>
+              </a>
+            </div>
+
+            <!-- Restaurant 3 -->
+            <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300">
+              <h3 class="text-xl font-bold mb-2">
+                <i class="fas fa-candy-cane text-pink-600 mr-2"></i>Mamuschka
+              </h3>
+              <p class="text-gray-600 mb-2">Chocolater&iacute;a artesanal</p>
+              <p class="text-sm text-gray-500 mb-3">$$ - $$$</p>
+              <p class="text-sm text-gray-700 mb-3">
+                <i class="fas fa-map-marker-alt mr-1"></i>8 min <i class="fas fa-car ml-1"></i><br>
+                Calle Mitre 290
+              </p>
+              <a href="#" class="text-primary hover:text-primary/80 font-semibold text-sm">
+                Ver ruta <i class="fas fa-arrow-right ml-1"></i>
+              </a>
+            </div>
+
+            <!-- Restaurant 4 -->
+            <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300">
+              <h3 class="text-xl font-bold mb-2">
+                <i class="fas fa-fish text-blue-600 mr-2"></i>Cassis
+              </h3>
+              <p class="text-gray-600 mb-2">Cocina gourmet laguense</p>
+              <p class="text-sm text-gray-500 mb-3">$$$ - $$$$</p>
+              <p class="text-sm text-gray-700 mb-3">
+                <i class="fas fa-map-marker-alt mr-1"></i>10 min <i class="fas fa-car ml-1"></i><br>
+                Quaglia 342
+              </p>
+              <a href="#" class="text-primary hover:text-primary/80 font-semibold text-sm">
+                Ver ruta <i class="fas fa-arrow-right ml-1"></i>
+              </a>
+            </div>
+
+            <!-- Restaurant 5 -->
+            <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300">
+              <h3 class="text-xl font-bold mb-2">
+                <i class="fas fa-coffee text-amber-800 mr-2"></i>La Alpina
+              </h3>
+              <p class="text-gray-600 mb-2">Caf&eacute; & Fondue</p>
+              <p class="text-sm text-gray-500 mb-3">$$ - $$$</p>
+              <p class="text-sm text-gray-700 mb-3">
+                <i class="fas fa-map-marker-alt mr-1"></i>8 min <i class="fas fa-car ml-1"></i><br>
+                Moreno 98
+              </p>
+              <a href="#" class="text-primary hover:text-primary/80 font-semibold text-sm">
+                Ver ruta <i class="fas fa-arrow-right ml-1"></i>
+              </a>
+            </div>
+
+            <!-- Restaurant 6 -->
+            <div class="bg-white rounded-xl p-6 shadow-md hover:shadow-xl transition-all duration-300">
+              <h3 class="text-xl font-bold mb-2">
+                <i class="fas fa-wine-glass text-red-700 mr-2"></i>Butterfly
+              </h3>
+              <p class="text-gray-600 mb-2">Parrilla & Vinos</p>
+              <p class="text-sm text-gray-500 mb-3">$$$ - $$$$</p>
+              <p class="text-sm text-gray-700 mb-3">
+                <i class="fas fa-map-marker-alt mr-1"></i>10 min <i class="fas fa-car ml-1"></i><br>
+                Av. Bustillo km 7.8
+              </p>
+              <a href="#" class="text-primary hover:text-primary/80 font-semibold text-sm">
+                Ver ruta <i class="fas fa-arrow-right ml-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab content: Cultura -->
+        <div id="content-cultura" class="tab-content hidden">
+          <div class="max-w-2xl mx-auto">
+            <div class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300">
+              <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&q=80');"></div>
+              <div class="p-8">
+                <h3 class="text-2xl font-bold mb-3 flex items-center">
+                  <i class="fas fa-landmark mr-3 text-yellow-600"></i>
+                  Museo de la Patagonia
+                </h3>
+                <div class="space-y-2 text-sm text-gray-600 mb-4">
+                  <p><i class="fas fa-map-marker-alt mr-2"></i>10 min en auto</p>
+                  <p><i class="fas fa-map-signs mr-2"></i>Centro C&iacute;vico, Bariloche</p>
+                </div>
+                <p class="text-gray-700 mb-6">
+                  Museo fascinante en el ic&oacute;nico Centro C&iacute;vico de Bariloche que recorre la historia
+                  de la Patagonia desde los pueblos originarios mapuches hasta la colonizaci&oacute;n europea.
+                  Exhibiciones de flora, fauna y geolog&iacute;a de la regi&oacute;n. Imperdible para entender
+                  el contexto hist&oacute;rico de la zona.
+                </p>
+                <a href="#" class="text-primary hover:text-primary/80 font-semibold">
+                  Ver ruta <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- SECCI&Oacute;N 5: SERVICIOS RECOMENDADOS -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section id="servicios" class="py-16 md:py-20 bg-gray-50">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <!-- Header -->
+      <div class="text-center mb-12 animate-on-scroll">
+        <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">
+          <i class="fas fa-handshake mr-2"></i>Servicios de Confianza
+        </h2>
+        <p class="text-lg text-gray-600">
+          Contactos verificados con descuento especial<br>
+          para hu&eacute;spedes de CerroView
+        </p>
+      </div>
+
+      <!-- Grid de servicios -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <!-- Card 1: Gu&iacute;a Tur&iacute;stico -->
+        <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-t-4 border-green-600 animate-on-scroll">
+          <div class="flex items-start mb-6">
+            <div class="text-5xl mr-4 text-green-600">
+              <i class="fas fa-hiking"></i>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-gray-800">Andres Trekking</h3>
+              <p class="text-gray-600">Gu&iacute;a de Monta&ntilde;a Certificado</p>
+            </div>
+          </div>
+
+          <div class="border-t-2 border-gray-200 my-4"></div>
+
+          <h4 class="font-bold text-lg mb-3">Especialidades:</h4>
+          <ul class="space-y-3 mb-6">
+            <li class="text-gray-700">
+              <i class="fas fa-check-circle text-green-600 mr-2"></i>
+              <span class="font-semibold">Refugio Frey (guiado)</span>
+            </li>
+            <li class="text-gray-700">
+              <i class="fas fa-check-circle text-green-600 mr-2"></i>
+              <span class="font-semibold">Cerro L&oacute;pez + refugio</span>
+            </li>
+            <li class="text-gray-700">
+              <i class="fas fa-check-circle text-green-600 mr-2"></i>
+              <span class="font-semibold">Trekking personalizado</span>
+            </li>
+            <li class="text-gray-700">
+              <i class="fas fa-check-circle text-green-600 mr-2"></i>
+              <span class="font-semibold">Consultar precios</span>
+            </li>
+          </ul>
+
+          <div class="border-t-2 border-gray-200 my-4"></div>
+
+          <div class="grid grid-cols-2 gap-3 mb-6">
+            <a href="#"
+               class="bg-[#25D366] hover:bg-[#25D366]/90 text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 text-center">
+              <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+            </a>
+            <a href="#"
+               class="bg-primary hover:bg-primary/90 text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 text-center">
+              <i class="fas fa-phone mr-2"></i>Llamar
+            </a>
+          </div>
+
+          <div class="bg-green-100 border-2 border-green-600 rounded-lg p-4 text-center">
+            <p class="font-bold text-green-800">
+              <i class="fas fa-tag mr-2"></i>Descuento especial<br><span class="text-sm font-normal">mencionando CerroView</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 2: Transporte -->
+        <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-t-4 border-blue-600 animate-on-scroll">
+          <div class="flex items-start mb-6">
+            <div class="text-5xl mr-4 text-blue-600">
+              <i class="fas fa-car"></i>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-gray-800">Patagonia Transfers</h3>
+              <p class="text-gray-600">Traslados y Excursiones</p>
+            </div>
+          </div>
+
+          <div class="border-t-2 border-gray-200 my-4"></div>
+
+          <h4 class="font-bold text-lg mb-3">Servicios:</h4>
+          <ul class="space-y-3 mb-6">
+            <li class="text-gray-700">
+              <i class="fas fa-check-circle text-blue-600 mr-2"></i>
+              <span class="font-semibold">Aeropuerto &harr; CerroView</span>
+            </li>
+            <li class="text-gray-700">
+              <i class="fas fa-check-circle text-blue-600 mr-2"></i>
+              <span class="font-semibold">Circuito Chico completo</span>
+            </li>
+            <li class="text-gray-700">
+              <i class="fas fa-check-circle text-blue-600 mr-2"></i>
+              <span class="font-semibold">Ruta de los 7 Lagos</span>
+            </li>
+            <li class="text-gray-700">
+              <i class="fas fa-check-circle text-blue-600 mr-2"></i>
+              <span class="font-semibold">Traslados personalizados</span>
+            </li>
+            <li class="text-gray-700">
+              <i class="fas fa-info-circle text-blue-600 mr-2"></i>
+              <span class="font-semibold">Consultar precios y disponibilidad</span>
+            </li>
+          </ul>
+
+          <div class="border-t-2 border-gray-200 my-4"></div>
+
+          <div class="grid grid-cols-2 gap-3 mb-6">
+            <a href="#"
+               class="bg-[#25D366] hover:bg-[#25D366]/90 text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 text-center">
+              <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+            </a>
+            <a href="#"
+               class="bg-primary hover:bg-primary/90 text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 text-center">
+              <i class="fas fa-phone mr-2"></i>Llamar
+            </a>
+          </div>
+
+          <div class="bg-green-100 border-2 border-green-600 rounded-lg p-4 text-center">
+            <p class="font-bold text-green-800">
+              <i class="fas fa-tag mr-2"></i>10% OFF<br><span class="text-sm font-normal">mencionando CerroView</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Alquiler de equipos -->
+      <div class="max-w-xl mx-auto mb-8">
+        <div class="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-t-4 border-orange-500 animate-on-scroll">
+          <div class="flex items-start mb-6">
+            <div class="text-5xl mr-4 text-orange-500">
+              <i class="fas fa-skiing"></i>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-gray-800">Bariloche Ski Rental</h3>
+              <p class="text-gray-600">Alquiler de Equipos</p>
+            </div>
+          </div>
+
+          <div class="border-t-2 border-gray-200 my-4"></div>
+
+          <div class="bg-orange-50 border-l-4 border-orange-500 p-4 mb-6 rounded-r-lg">
+            <p class="text-gray-700">
+              <i class="fas fa-info-circle text-orange-500 mr-2"></i>
+              Alquil&aacute; equipos de esqu&iacute;, snowboard y trekking. Retir&aacute; en local c&eacute;ntrico o con delivery al alojamiento.
+            </p>
+          </div>
+
+          <h4 class="font-bold text-lg mb-3">Caracter&iacute;sticas:</h4>
+          <ul class="space-y-3 mb-6">
+            <li class="text-gray-700">
+              <i class="fas fa-check-circle text-orange-500 mr-2"></i>
+              <span class="font-semibold">Equipos premium de temporada</span>
+            </li>
+            <li class="text-gray-700">
+              <i class="fas fa-check-circle text-orange-500 mr-2"></i>
+              <span class="font-semibold">Delivery al alojamiento</span>
+            </li>
+            <li class="text-gray-700">
+              <i class="fas fa-check-circle text-orange-500 mr-2"></i>
+              <span class="font-semibold">Reserva online f&aacute;cil</span>
+            </li>
+            <li class="text-gray-700">
+              <i class="fas fa-check-circle text-orange-500 mr-2"></i>
+              <span class="font-semibold">Asesoramiento personalizado</span>
+            </li>
+          </ul>
+
+          <div class="border-t-2 border-gray-200 my-4"></div>
+
+          <div class="grid grid-cols-1 gap-3 mb-6">
+            <a href="#"
+               class="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-4 py-3 rounded-lg transition-all duration-300 text-center">
+              <i class="fas fa-external-link-alt mr-2"></i>Reservar Equipo
+            </a>
+          </div>
+
+          <div class="bg-orange-100 border-2 border-orange-500 rounded-lg p-4 text-center">
+            <p class="font-bold text-orange-800">
+              <i class="fas fa-tag mr-2"></i>15% OFF<br><span class="text-sm font-normal">para hu&eacute;spedes de CerroView</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="text-center text-sm text-gray-500 italic animate-on-scroll">
+        <i class="fas fa-info-circle mr-2"></i>
+        Nota: Servicios independientes recomendados. Precios orientativos. CerroView no cobra comisi&oacute;n.
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- SECCI&Oacute;N 6: TIPS LOCALES -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <section id="tips" class="py-16 md:py-20 bg-white">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <!-- Header -->
+      <div class="text-center mb-12 animate-on-scroll">
+        <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">
+          <i class="fas fa-lightbulb mr-2"></i>Tips para tu estad&iacute;a
+        </h2>
+      </div>
+
+      <!-- Acorde&oacute;n -->
+      <div class="space-y-4">
+        <!-- Item 1: Clima -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden animate-on-scroll">
+          <button onclick="toggleAccordion('clima')"
+                  class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-all duration-300">
+            <span class="font-bold text-lg">
+              <i class="fas fa-snowflake mr-3 text-blue-500"></i>
+              Clima y qu&eacute; traer
+            </span>
+            <i class="fas fa-plus accordion-icon" id="icon-clima"></i>
+          </button>
+          <div id="content-clima" class="accordion-content max-h-0 overflow-hidden transition-all duration-300">
+            <div class="px-6 pb-6">
+              <div class="border-t-2 border-gray-200 my-4"></div>
+              <p class="font-semibold mb-3">
+                <i class="fas fa-temperature-low mr-2"></i>Temperatura promedio: -2&deg;C a 20&deg;C (seg&uacute;n temporada)
+              </p>
+              <p class="text-gray-700 mb-4">
+                El clima en Bariloche var&iacute;a mucho entre estaciones. En invierno nieva, en verano puede llegar a 28&deg;C. Vest&iacute;te en capas:
+              </p>
+              <ul class="space-y-2 text-gray-700">
+                <li><i class="fas fa-check text-secondary mr-2"></i>Campera impermeable</li>
+                <li><i class="fas fa-check text-secondary mr-2"></i>Polar o buzo t&eacute;rmico</li>
+                <li><i class="fas fa-check text-secondary mr-2"></i>Remera manga larga</li>
+                <li><i class="fas fa-check text-secondary mr-2"></i>Calzado impermeable de trekking</li>
+                <li><i class="fas fa-check text-secondary mr-2"></i>Gorro, guantes y buff</li>
+                <li><i class="fas fa-check text-secondary mr-2"></i>Protector solar y anteojos</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2: Senderos -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden animate-on-scroll">
+          <button onclick="toggleAccordion('senderos-tips')"
+                  class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-all duration-300">
+            <span class="font-bold text-lg">
+              <i class="fas fa-hiking mr-3 text-green-600"></i>
+              Consejos para senderos
+            </span>
+            <i class="fas fa-plus accordion-icon" id="icon-senderos-tips"></i>
+          </button>
+          <div id="content-senderos-tips" class="accordion-content max-h-0 overflow-hidden transition-all duration-300">
+            <div class="px-6 pb-6">
+              <div class="border-t-2 border-gray-200 my-4"></div>
+              <p class="font-semibold mb-2">
+                <i class="fas fa-clock mr-2"></i>Sal&iacute; temprano (8-9 AM)
+              </p>
+              <p class="text-gray-700 mb-4">El viento y las tormentas aumentan por la tarde en la monta&ntilde;a</p>
+
+              <p class="font-semibold mb-3">
+                <i class="fas fa-backpack mr-2"></i>Llev&aacute; siempre:
+              </p>
+              <ul class="space-y-2 text-gray-700 mb-4">
+                <li><i class="fas fa-check text-secondary mr-2"></i>Agua (2L m&iacute;nimo)</li>
+                <li><i class="fas fa-check text-secondary mr-2"></i>Snacks energ&eacute;ticos</li>
+                <li><i class="fas fa-check text-secondary mr-2"></i>Botiqu&iacute;n b&aacute;sico</li>
+                <li><i class="fas fa-check text-secondary mr-2"></i>Celular cargado + bater&iacute;a extra</li>
+                <li><i class="fas fa-check text-secondary mr-2"></i>Bolsa para basura</li>
+              </ul>
+
+              <p class="text-gray-700 mb-2">
+                <i class="fas fa-mobile-alt mr-2"></i>Descarg&aacute; mapa offline (Maps.me)
+              </p>
+
+              <p class="text-orange-600 font-semibold">
+                <i class="fas fa-exclamation-triangle mr-2"></i>Avis&aacute; siempre tu ruta al anfitri&oacute;n
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3: Emergencias -->
+        <div class="bg-white rounded-xl shadow-md overflow-hidden animate-on-scroll">
+          <button onclick="toggleAccordion('emergencias')"
+                  class="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-gray-50 transition-all duration-300">
+            <span class="font-bold text-lg">
+              <i class="fas fa-ambulance mr-3 text-red-600"></i>
+              Contactos de emergencia
+            </span>
+            <i class="fas fa-plus accordion-icon" id="icon-emergencias"></i>
+          </button>
+          <div id="content-emergencias" class="accordion-content max-h-0 overflow-hidden transition-all duration-300">
+            <div class="px-6 pb-6">
+              <div class="border-t-2 border-gray-200 my-4"></div>
+
+              <h4 class="font-bold text-lg mb-3">N&uacute;meros de Emergencia Generales (Argentina)</h4>
+              <div class="space-y-2 text-gray-700 mb-4">
+                <p><i class="fas fa-phone-alt mr-2"></i><strong>911 / 101: Polic&iacute;a y Emergencias Generales</strong></p>
+                <p><i class="fas fa-fire-extinguisher mr-2"></i><strong>100: Bomberos (incendios, rescates)</strong></p>
+                <p><i class="fas fa-hospital mr-2"></i><strong>107: Emergencias M&eacute;dicas (SAME)</strong></p>
+                <p><i class="fas fa-shield-alt mr-2"></i><strong>103: Defensa Civil</strong></p>
+              </div>
+
+              <div class="border-t-2 border-gray-200 my-4"></div>
+
+              <h4 class="font-bold text-lg mb-3">Contactos Espec&iacute;ficos de Bariloche</h4>
+              <div class="space-y-2 text-gray-700 mb-4">
+                <p><i class="fas fa-mountain mr-2"></i><strong>Rescate de Monta&ntilde;a: (0294) 442-4800</strong></p>
+                <p><i class="fas fa-hospital mr-2"></i><strong>Hospital Z. Ram&oacute;n Carrillo: (0294) 442-6100</strong></p>
+                <p><i class="fas fa-shield-alt mr-2"></i><strong>Defensa Civil: (0294) 442-2188</strong></p>
+              </div>
+
+              <div class="border-t-2 border-gray-200 my-4"></div>
+
+              <p class="font-semibold mb-2">
+                <i class="fas fa-home mr-2"></i>Mar&iacute;a (CerroView):
+              </p>
+              <p class="text-gray-700 mb-3">+54 294 XXX-XXXX</p>
+              <a href="#"
+                 class="inline-block bg-[#25D366] hover:bg-[#25D366]/90 text-white font-semibold px-4 py-2 rounded-lg transition-all duration-300">
+                <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- SECCI&Oacute;N 7: FOOTER -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <footer class="bg-[#1B4332] text-white py-12">
+    <div class="container mx-auto px-4 max-w-4xl">
+      <div class="text-center mb-8">
+        <div class="w-24 h-24 mx-auto rounded-full mb-4 shadow-lg bg-white flex items-center justify-center">
+          <i class="fas fa-mountain text-primary text-4xl"></i>
+        </div>
+        <h3 class="text-3xl font-bold mb-2">
+          CerroView
+        </h3>
+        <p class="text-white/80">Tu refugio en la Patagonia</p>
+      </div>
+
+      <div class="border-t border-white/20 my-8"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+        <!-- Contacto -->
+        <div>
+          <h4 class="font-bold text-lg mb-4">
+            <i class="fas fa-phone mr-2"></i>Contacto
+          </h4>
+          <div class="space-y-2 text-white/90">
+            <p>WhatsApp: +54 294 XXX-XXXX</p>
+            <p>Email: info@cerroview.com</p>
+          </div>
+        </div>
+
+        <!-- Direcci&oacute;n -->
+        <div>
+          <h4 class="font-bold text-lg mb-4">
+            <i class="fas fa-map-marker-alt mr-2"></i>Direcci&oacute;n
+          </h4>
+          <div class="text-white/90">
+            <p>Av. de los Pioneros 2100</p>
+            <p>San Carlos de Bariloche</p>
+            <p>R&iacute;o Negro, Argentina</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/20 my-8"></div>
+
+      <!-- CTA WhatsApp -->
+      <div class="text-center mb-8">
+        <p class="mb-4 text-lg">&iquest;Alguna duda? Escribime</p>
+        <a href="#"
+           class="inline-block bg-[#25D366] hover:bg-[#25D366]/90 text-white font-semibold px-8 py-4 rounded-lg transition-all duration-300">
+          <i class="fab fa-whatsapp mr-2 text-xl"></i>Abrir WhatsApp
+        </a>
+      </div>
+
+      <div class="border-t border-white/20 my-8"></div>
+
+      <!-- Copyright -->
+      <div class="text-center text-white/70 text-sm">
+        <p>&copy; 2024 CerroView</p>
+        <p class="mt-1">Hecho con amor en Bariloche</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <a href="#"
+     id="whatsapp-float"
+     class="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[9999] bg-[#25D366] hover:bg-[#25D366]/90 w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110 animate-pulse-slow"
+     aria-label="Contactar por WhatsApp">
+    <i class="fab fa-whatsapp text-white text-3xl"></i>
+  </a>
+
+  <!-- Toast notification -->
+  <div id="toast" class="fixed top-4 right-4 bg-green-600 text-white px-6 py-3 rounded-lg shadow-lg transform translate-x-[200%] transition-transform duration-300 z-[10000]">
+    <i class="fas fa-check-circle mr-2"></i>
+    <span id="toast-message">Contrase&ntilde;a copiada!</span>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>
